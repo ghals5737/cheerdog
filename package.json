@@ -1,0 +1,51 @@
+{
+  "name": "cheerdog",
+  "version": "0.1.0",
+  "description": "터미널에서 귀여운 강아지 ASCII 아트와 개발자 응원 메시지를 출력하는 CLI 🐶",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "keywords": [
+    "cli",
+    "ascii-art",
+    "dog",
+    "motivation",
+    "terminal",
+    "fun"
+  ],
+  "bin": {
+    "cheerdog": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "boxen": "^8.0.1",
+    "chalk": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

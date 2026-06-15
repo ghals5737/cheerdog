@@ -38,20 +38,20 @@ function formatDuration(ms: number): string {
 /** 성공 메시지 후보(소요 시간을 끼워 넣는다). */
 function successMessage(duration: string): string {
   return pickRandom([
-    `다 했다멍! ${duration} 만에 끝냈다멍! 🎉`,
-    `명령 성공이다멍! ${duration} 걸렸다멍! 잘했다멍! ✅`,
-    `초록불이다멍! ${duration} 만에 통과했다멍! 🌱`,
-    `깔끔하게 끝났다멍! ${duration} 수고했다멍! 🏆`,
+    `다 했어요! ${duration} 만에 끝냈어요! 🎉`,
+    `명령 성공이에요! ${duration} 걸렸어요! 잘했어요! ✅`,
+    `초록불이에요! ${duration} 만에 통과했어요! 🌱`,
+    `깔끔하게 끝났어요! ${duration} 수고했어요! 🏆`,
   ]);
 }
 
 /** 실패 메시지 후보(종료코드를 끼워 넣는다). */
 function failMessage(code: number): string {
   return pickRandom([
-    `으앙... 에러 코드 ${code}가 났다멍. 같이 고쳐보자멍! 🩹`,
-    `이번엔 안 됐다멍(코드 ${code}). 괜찮다멍, 다시 해보자멍! 💪`,
-    `실패해도 괜찮다멍. 로그 천천히 읽어보자멍(코드 ${code})! 🔍`,
-    `코드 ${code}라니 속상하다멍... 그래도 넌 잘하고 있다멍! 🐾`,
+    `으앙... 에러 코드 ${code}가 났어요. 같이 고쳐봐요! 🩹`,
+    `이번엔 안 됐어요(코드 ${code}). 괜찮아요, 다시 해봐요! 💪`,
+    `실패해도 괜찮아요. 로그 천천히 읽어봐요(코드 ${code})! 🔍`,
+    `코드 ${code}라니 속상해요... 그래도 당신은 잘하고 있어요! 🐾`,
   ]);
 }
 
@@ -76,7 +76,7 @@ export function wrapCommand(argv: readonly string[], options: WrapOptions = {}):
   return new Promise((resolve) => {
     const [command, ...args] = argv;
     if (!command) {
-      report(SAD_DOG, "감쌀 명령이 없다멍. 예: cheerdog -- npm test 🐾", options);
+      report(SAD_DOG, "감쌀 명령이 없어요. 예: cheerdog -- npm test 🐾", options);
       process.exitCode = 1;
       resolve();
       return;
@@ -96,7 +96,7 @@ export function wrapCommand(argv: readonly string[], options: WrapOptions = {}):
     child.on("error", (err) => {
       if (reported) return;
       const reason = err instanceof Error ? err.message : String(err);
-      report(SAD_DOG, `명령을 실행할 수 없었다멍: ${reason} 😢`, options);
+      report(SAD_DOG, `명령을 실행할 수 없었어요: ${reason} 😢`, options);
       process.exitCode = 127;
       finish();
     });
@@ -113,7 +113,7 @@ export function wrapCommand(argv: readonly string[], options: WrapOptions = {}):
         (ok
           ? successMessage(duration)
           : signal
-            ? `명령이 ${signal} 신호로 멈췄다멍. 괜찮냐멍? 🐾`
+            ? `명령이 ${signal} 신호로 멈췄어요. 괜찮아요? 🐾`
             : failMessage(exitCode));
 
       report(dog, message, options);

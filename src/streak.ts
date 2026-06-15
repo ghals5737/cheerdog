@@ -145,14 +145,14 @@ export function recordVisit(): VisitInfo {
  */
 export function streakNote(info: VisitInfo): string | null {
   if (info.isFirst) {
-    return "처음 만났다멍! 반갑다멍! 🐶";
+    return "처음 만났어요! 반가워요! 🐶";
   }
   if (info.daysAway >= 1) {
-    return `${info.daysAway}일 만이다멍! 보고 싶었다멍! 🥺`;
+    return `${info.daysAway}일 만이에요! 보고 싶었어요! 🥺`;
   }
   if (info.streak >= 2) {
-    const milestone = info.totalVisits % 50 === 0 ? ` (누적 ${info.totalVisits}번 만났다멍!)` : "";
-    return `${info.streak}일 연속 만났다멍! 🔥${milestone}`;
+    const milestone = info.totalVisits % 50 === 0 ? ` (누적 ${info.totalVisits}번 만났어요!)` : "";
+    return `${info.streak}일 연속 만났어요! 🔥${milestone}`;
   }
   // 같은 날 다시 만났고 연속 기록도 없으면 굳이 알리지 않는다.
   return null;
@@ -161,10 +161,10 @@ export function streakNote(info: VisitInfo): string | null {
 /** `--stats` 용 — 저장된 기록을 여러 줄 요약으로 만든다. */
 export function formatStats(state: StreakState | null): string {
   if (!state) {
-    return "아직 기록이 없다멍. 처음 만나서 반갑다멍! 🐶";
+    return "아직 기록이 없어요. 처음 만나서 반가워요! 🐶";
   }
   return [
-    "🐶 우리가 함께한 기록이다멍!",
+    "🐶 우리가 함께한 기록이에요!",
     "",
     `  처음 만난 날 : ${state.firstVisit}`,
     `  마지막 만남  : ${state.lastVisit}`,
